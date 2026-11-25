@@ -116,6 +116,14 @@
   function back(){ if(pushed){ try{ history.back(); return; }catch(e){} } list(true); }
   window.addEventListener('popstate', function(){ pushed = false; if(view !== 'list') list(true); });
   list();
+  /* Collegamenti diretti dal sito co-scienza.ch: laboratorio/#vai=<id> apre subito quell'esercizio */
+  function vai(){
+    var h = ''; try{ h = decodeURIComponent(location.hash||''); }catch(e){}
+    if(h.indexOf('#vai=') !== 0) return;
+    var id = h.slice(5); if(byId(id)){ lastId = id; detail(id); }
+  }
+  window.addEventListener('hashchange', vai);
+  vai();
 })();
 </script>
 </body>
