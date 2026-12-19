@@ -531,7 +531,7 @@ body{ min-height:100dvh; }
         <div class="nb-chips" id="nbChips"><span class="nb-chip"><svg class="nb-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10c2.5 3.5 13.5 3.5 16 0"></path><path d="M7 13.5l-1.5 2M12 14.5v2.5M17 13.5l1.5 2"></path></svg>Mascherina sempre messa</span><span class="nb-chip"><svg class="nb-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"></path></svg>Con audio</span></div>
         <details class="nb-leg"><summary>Cosa significano i simboli</summary><ul>
           <li><b>Intro</b>: la spiegazione parlata prima di cominciare</li>
-          <li><svg class="nb-sw-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z"></path><path d="M16 9.5a3.6 3.6 0 0 1 0 5"></path><path d="M18.6 7a7.4 7.4 0 0 1 0 10"></path><line class="nb-sw-x" x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke-width="2.6"></line></svg> la voce che guida: le frasi tra un colore e l'altro e l'invito a rispondere; spenta, segui solo i colori</li>
+          <li><svg class="nb-sw-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z"></path><path d="M16 9.5a3.6 3.6 0 0 1 0 5"></path><path d="M18.6 7a7.4 7.4 0 0 1 0 10"></path><line class="nb-sw-x" x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke-width="2.6"></line></svg> la voce che guida: le frasi tra un colore e l'altro, l'invito a rispondere e il colore che scegli («Hai scelto giallo»); spenta, segui solo i colori e senti un tic a ogni risposta</li>
           <li><svg class="nb-sw-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path><line class="nb-sw-x" x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke-width="2.6"></line></svg> la campana, solo all'inizio e alla fine della sessione</li>
           <li><svg class="nb-sw-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"></rect><circle cx="12" cy="10.5" r="2.2"></circle><path d="M11 18h2"></path><line class="nb-sw-x" x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke-width="2.6"></line></svg> tiene lo schermo acceso per tutta la sessione</li>
           <li><svg class="nb-sw-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"></path><line x1="12" y1="18" x2="12" y2="21"></line></svg> risposta a voce: il riconoscimento vocale è del browser, può usare i server di Apple o di Google e su alcuni telefoni non funziona. Spento, rispondi con i gesti e non esce niente dal telefono.</li>
@@ -553,7 +553,7 @@ body{ min-height:100dvh; }
             <li>Tocca Avvia. Dopo la campana e la voce di introduzione, lo schermo mostra un colore alla volta. I colori sono sempre questi quattro: giallo, rosso, verde e blu.</li>
             <li>Per ogni colore lascia arrivare la sensazione, senza forzare. Tra un colore e l'altro la voce dice una frase neutra, che non c'entra con i colori.</li>
             <li>Alla fine di ogni turno la voce ti invita a dire i colori, nell'ordine in cui sono arrivati. Dì il primo che ti viene.</li>
-            <li>Rispondi con il dito, senza guardare: scorri sullo schermo in alto per il giallo, a destra per il rosso, in basso per il verde, a sinistra per il blu. In alternativa tocca uno dei quattro angoli: alto a sinistra giallo, alto a destra rosso, basso a sinistra verde, basso a destra blu. Un piccolo suono, sempre uguale, dice solo che il gesto è arrivato.</li>
+            <li>Rispondi con il dito, senza guardare: scorri sullo schermo in alto per il giallo, a destra per il rosso, in basso per il verde, a sinistra per il blu. In alternativa tocca uno dei quattro angoli: alto a sinistra giallo, alto a destra rosso, basso a sinistra verde, basso a destra blu. A ogni gesto la voce ripete il colore che hai scelto, per esempio «Hai scelto giallo». Non dice se è giusto.</li>
             <li>Durante la sessione nessuno ti dice se hai indovinato. Il responso arriva alla fine, dopo la campana.</li>
           </ol>
           <div class="nb-osservi-box"><h3 class="nb-sez">Cosa osservi</h3>
@@ -616,7 +616,11 @@ var TESTI = {   // le stesse parole dei file audio/<nome>.mp3 (voce del browser 
   'neutra-1': "Passiamo al prossimo colore.",
   'neutra-2': "Respira, manda luce e senti.",
   'neutra-3': "Lascia arrivare il colore.",
-  'rispondi': "Ora dimmi i colori, nell'ordine.",
+  'rispondi': "Ora indicami i colori, nell'ordine.",
+  'scelto-giallo': "Hai scelto giallo.",
+  'scelto-rosso': "Hai scelto rosso.",
+  'scelto-verde': "Hai scelto verde.",
+  'scelto-blu': "Hai scelto blu.",
   'chiusura': "Togliti la mascherina quando vuoi. Ecco il tuo allenamento di oggi."
 };
 var NEUTRE = ['neutra-1','neutra-2','neutra-3'];
@@ -690,10 +694,12 @@ var AUDIO_OK = {};     // nome → true se audio/<nome>.mp3 esiste
 var DUR = {};          // nome → durata in ms (dal file; se manca, si stima dal testo)
 function durFrase(n){ return DUR[n] || (TESTI[n].length * 75 + 600); }
 var vox = new Audio(); vox.preload = 'auto';
+var voxEco = new Audio(); voxEco.preload = 'auto';   // la voce che ripete il colore scelto
 var ctxAudio = null;
 function sblocca(){    // dentro il tocco su «Avvia»: iOS vuole un gesto per far partire l'audio più tardi
   try{ var C = window.AudioContext || window.webkitAudioContext; if (C){ ctxAudio = ctxAudio || new C(); if (ctxAudio.state === 'suspended') ctxAudio.resume(); } }catch(e){}
   try{ vox.muted = true; var p = vox.play(); if (p && p.catch) p.catch(function(){}); vox.pause(); vox.muted = false; }catch(e){}
+  try{ voxEco.muted = true; var p2 = voxEco.play(); if (p2 && p2.catch) p2.catch(function(){}); voxEco.pause(); voxEco.muted = false; }catch(e){}
   try{ if (window.speechSynthesis){ var u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } }catch(e){}
 }
 function cercaAudio(){
@@ -813,6 +819,15 @@ function tic(){   // piccolo suono uguale per ogni risposta (dice solo «ricevut
   try{ if (!ctxAudio) return; var t0 = ctxAudio.currentTime, o = ctxAudio.createOscillator(), g = ctxAudio.createGain(); o.type = 'sine'; o.frequency.value = 660;
     g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.07, t0 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07); o.connect(g); g.connect(ctxAudio.destination); o.start(t0); o.stop(t0 + 0.09); }catch(e){}
 }
+function eco(c){   // «Hai scelto giallo»: ripete la scelta, mai se è giusta
+  var n = 'scelto-' + c;
+  if (!pref.voce){ tic(); return; }
+  try{
+    if (AUDIO_OK[n]){ voxEco.pause(); voxEco.src = 'audio/' + n + '.mp3'; voxEco.currentTime = 0; var p = voxEco.play(); if (p && p.catch) p.catch(tic); }
+    else if (window.speechSynthesis){ var u = new SpeechSynthesisUtterance(TESTI[n]); u.lang = 'it-IT'; u.rate = 0.95; if (voceIt) u.voice = voceIt; speechSynthesis.speak(u); }
+    else tic();
+  }catch(e){ tic(); }
+}
 // Risposta senza microfono e senza guardare: scorri con il dito (su = giallo, destra = rosso, giù = verde, sinistra = blu)
 // oppure tocca uno dei quattro angoli (alto sinistra giallo, alto destra rosso, basso sinistra verde, basso destra blu).
 function rispostaPulsanti(n, ms){
@@ -828,11 +843,11 @@ function rispostaPulsanti(n, ms){
       var dx = e.clientX - x0, dy = e.clientY - y0, c;
       if (Math.sqrt(dx*dx + dy*dy) < 28){ var r = q.getBoundingClientRect(); c = [['giallo','rosso'],['verde','blu']][e.clientY < r.top + r.height/2 ? 0 : 1][e.clientX < r.left + r.width/2 ? 0 : 1]; }
       else if (Math.abs(dx) > Math.abs(dy)) c = dx > 0 ? 'rosso' : 'blu'; else c = dy < 0 ? 'giallo' : 'verde';
-      dati.push(c); tic();
+      dati.push(c); eco(c);
       var ps = $('cmPuntiQ').children; for (var i=0;i<ps.length;i++) ps[i].className = i < dati.length ? 'dato' : '';
-      if (dati.length >= n) setTimeout(fine, 350);
+      if (dati.length >= n) setTimeout(fine, pref.voce ? 1500 : 350);
     }
-    id = registra(function(m){ clearTimeout(h); q.hidden = true; scollega(); rej(m); });
+    id = registra(function(m){ clearTimeout(h); q.hidden = true; scollega(); try{ voxEco.pause(); }catch(e){} rej(m); });
     q.hidden = false; q.addEventListener('pointerdown', premi); q.addEventListener('pointerup', alza); q.addEventListener('pointercancel', annullaG); h = setTimeout(fine, ms || PULSANTI_MAX);
   });
 }
@@ -1103,7 +1118,7 @@ window.addEventListener('keydown', function(e){ if (e.key === 'Escape') $('cmZoo
 /* ============ scritta sui pulsanti tondi (come nell'ape) ============ */
 var DESCR = {
   intro:   ['Spiegazione iniziale', 'sì', 'no', 'la voce che spiega, prima di cominciare'],
-  voce:    ['Voce guida', 'accesa', 'spenta', 'le frasi tra un colore e l\'altro e l\'invito a rispondere'],
+  voce:    ['Voce guida', 'accesa', 'spenta', 'le frasi tra un colore e l\'altro, l\'invito a rispondere e il colore che scegli'],
   campana: ['Campana', 'accesa', 'spenta', 'suona solo all\'inizio e alla fine della sessione'],
   schermo: ['Schermo sempre acceso', 'sì', 'no', 'il telefono non si spegne durante la sessione'],
   mic:     ['Risposta a voce', 'accesa', 'spenta', 'dici i colori a voce; spenta, rispondi con i gesti del dito']
