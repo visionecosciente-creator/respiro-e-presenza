@@ -398,6 +398,7 @@ body{ min-height:100dvh; }
   .nb-carta > .cm-stato{ order:2; }
   .nb-carta > .nb-banda-es{ order:3; }
   .nb-carta > .nb-dur-su{ order:4; }
+  .nb-carta > .cm-colori{ order:4; }
   .nb-carta > .nb-media-sw:not(.nb-media-vista){ order:5; }
   .nb-carta > .nb-chips{ order:6; }
   .nb-carta > .nb-leg{ order:7; }
@@ -409,6 +410,9 @@ body{ min-height:100dvh; }
 }
 .nb-avvio-blocco .nb-prog-su{ display:flex; }
 .nb-avvio-blocco .nb-prog-su .nb-prog-pc{ font:600 .75rem/1 var(--font-display); color:var(--testo-sec); min-width:2.6em; text-align:right; }
+.cm-colori{ margin:0 0 12px; font-size:.92rem; color:var(--text); display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
+.cm-colori span{ white-space:nowrap; }
+.cm-colori i{ display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:5px; vertical-align:-1px; border:1px solid rgba(22,20,13,.35); }
 .nb-dur-su{ font-size:1rem; color:var(--testo-sec); margin:0 0 12px; }
 .cm-leg-nota{ font-size:.8rem; color:var(--testo-sec); margin:6px 0 0; }
 /* responso */
@@ -515,6 +519,7 @@ body{ min-height:100dvh; }
         <!-- TITOLO -->
         <div class="nb-banda-es"><span class="nb-banda-c" style="background:#E2001A"></span><h2 class="nb-banda-t" id="cmTitolo">Colori con la mascherina</h2></div>
         <p class="nb-dur-su" id="nbDurSu" aria-live="polite">circa 5 min · 8 turni</p>
+        <p class="cm-colori" id="cmColori"><b>I colori:</b> <span><i style="background:#FFE600"></i>giallo</span> <span><i style="background:#E60012"></i>rosso</span> <span><i style="background:#00A94F"></i>verde</span> <span><i style="background:#0057E7"></i>blu</span></p>
 
         <div class="nb-chips" id="nbChips"><span class="nb-chip"><svg class="nb-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10c2.5 3.5 13.5 3.5 16 0"></path><path d="M7 13.5l-1.5 2M12 14.5v2.5M17 13.5l1.5 2"></path></svg>Mascherina sempre messa</span><span class="nb-chip"><svg class="nb-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"></path><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"></path></svg>Con audio</span></div>
         <details class="nb-leg"><summary>Cosa significano i simboli</summary><ul>
@@ -538,7 +543,7 @@ body{ min-height:100dvh; }
           <ol class="nb-passi">
             <li>Scegli il livello: Seme (2 colori per turno), Fiore (3) o Frutto (4). Poi scegli quanto resta ogni colore.</li>
             <li>Metti la mascherina, in modo che copra bene gli occhi, e tieni il telefono davanti al viso con lo schermo verso di te.</li>
-            <li>Tocca Avvia. Dopo la campana e la voce di introduzione, lo schermo mostra un colore alla volta: giallo, rosso, verde o blu.</li>
+            <li>Tocca Avvia. Dopo la campana e la voce di introduzione, lo schermo mostra un colore alla volta. I colori sono sempre questi quattro: giallo, rosso, verde e blu.</li>
             <li>Per ogni colore lascia arrivare la sensazione, senza forzare. Tra un colore e l'altro la voce dice una frase neutra, che non c'entra con i colori.</li>
             <li>Alla fine di ogni turno la voce ti invita a dire i colori, nell'ordine in cui sono arrivati. Dì il primo che ti viene.</li>
             <li>Se la voce non ti sente, o se hai scelto i pulsanti, tocca i quattro grandi quadrati colorati: giallo in alto a sinistra, rosso in alto a destra, verde in basso a sinistra, blu in basso a destra.</li>
@@ -568,7 +573,7 @@ body{ min-height:100dvh; }
 <!-- schermo intero dei colori e delle risposte -->
 <div class="cm-schermo" id="cmSchermo" hidden>
   <img class="cm-immagine" id="cmImmagine" src="immagini/colori-mascherina.jpg" alt="" hidden>
-  <div class="cm-angolo"><button type="button" id="cmPausa">Pausa</button><button type="button" id="cmStop">Interrompi</button></div>
+  <div class="cm-angolo"><button type="button" id="cmUsaPulsanti" hidden>Quadrati</button><button type="button" id="cmPausa">Pausa</button><button type="button" id="cmStop">Interrompi</button></div>
   <div class="cm-ascolto" id="cmAscolto" hidden><div id="cmAscoltoT">Ti ascolto…</div><div class="cm-punti" id="cmPuntiA"></div></div>
   <div class="cm-quadranti" id="cmQuadranti" hidden>
     <button type="button" data-c="giallo" aria-label="giallo"></button>
@@ -600,7 +605,7 @@ var COLORI = [
   {id:'verde',  hex:'#00A94F'}, {id:'blu',   hex:'#0057E7'}
 ];
 var TESTI = {   // le stesse parole dei file audio/<nome>.mp3 (voce del browser se il file manca)
-  'intro':    "Mettiti comoda, con la mascherina. Respira. Ora vedrai dei colori sullo schermo: lascia arrivare la sensazione, senza forzare.",
+  'intro':    "Mettiti comoda, con la mascherina. Respira. Ora vedrai dei colori sullo schermo: giallo, rosso, verde e blu. Lascia arrivare la sensazione, senza forzare.",
   'neutra-1': "Passiamo al prossimo colore.",
   'neutra-2': "Respira, manda luce e senti.",
   'neutra-3': "Lascia arrivare il colore.",
@@ -811,14 +816,25 @@ function rispostaPulsanti(n, ms){
     q.hidden = false; q.addEventListener('click', tocca); h = setTimeout(fine, ms || PULSANTI_MAX);
   });
 }
+function erroreFatale(e){ return /not-allowed|service-not-allowed|audio-capture|language-not-supported|start/.test(e || ''); }
+function calda(){   // dentro il tocco su «Avvia»: fa comparire subito la richiesta del microfono e prova che il riconoscimento parte
+  return new Promise(function(res){
+    var fine = false, errore = null, r;
+    function f(){ if (fine) return; fine = true; try{ r.onend = null; r.abort(); }catch(e){} res(errore); }
+    try{ r = new SR(); r.lang = 'it-IT'; r.onerror = function(e){ errore = e.error || 'errore'; f(); }; r.onstart = function(){ setTimeout(f, 500); }; r.start(); setTimeout(f, 4000); }
+    catch(e){ errore = 'start'; f(); }
+  });
+}
 function rispostaVoce(n){
   return new Promise(function(res, rej){
-    var finito = false, base = [], correnti = [], rec = null, id, hFine, hChiudi, errore = null;
+    var finito = false, base = [], correnti = [], rec = null, id, hFine, hChiudi, hAttesa, errore = null, partito = false;
     var punti = ''; for (var i=0;i<n;i++) punti += '<i></i>'; $('cmPuntiA').innerHTML = punti;
-    $('cmAscolto').hidden = false;
+    $('cmAscolto').hidden = false; $('cmUsaPulsanti').hidden = false;
     function mostra(){ var ps = $('cmPuntiA').children, k = base.concat(correnti).length; for (var i=0;i<ps.length;i++) ps[i].className = i < k ? 'dato' : ''; }
-    function chiudi(){ if (finito) return; finito = true; clearTimeout(hFine); clearTimeout(hChiudi); try{ rec.onend = null; rec.stop(); }catch(e){} $('cmAscolto').hidden = true; togli(id);
-      res({risposte: base.concat(correnti).slice(0, n), via:'voce', errore: errore}); }
+    function pulisci(){ finito = true; clearTimeout(hFine); clearTimeout(hChiudi); clearTimeout(hAttesa); try{ rec.onend = null; rec.stop(); }catch(e){} $('cmAscolto').hidden = true; $('cmUsaPulsanti').hidden = true;
+      $('cmSchermo').removeEventListener('click', tocco); $('cmUsaPulsanti').removeEventListener('click', quadrati); }
+    function chiudi(motivo){ if (finito) return; pulisci(); togli(id);
+      res({risposte: base.concat(correnti).slice(0, n), via:'voce', errore: motivo || errore}); }
     function avvia(){
       try{
         rec = new SR(); rec.lang = 'it-IT'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
@@ -827,15 +843,18 @@ function rispostaVoce(n){
           correnti = leggiColori(t); mostra();
           if (base.concat(correnti).length >= n && !hChiudi) hChiudi = setTimeout(chiudi, 600);
         };
-        rec.onerror = function(e){ errore = e.error || 'errore'; if (/not-allowed|service-not-allowed|audio-capture|language-not-supported/.test(errore)) chiudi(); };
+        rec.onerror = function(e){ errore = e.error || 'errore'; if (erroreFatale(errore)) chiudi(); };
         rec.onend = function(){ if (!finito){ base = base.concat(correnti); correnti = []; setTimeout(function(){ if (!finito) avvia(); }, 150); } };
         rec.start();
       }catch(e){ errore = 'start'; chiudi(); }
     }
-    id = registra(function(m){ finito = true; clearTimeout(hFine); clearTimeout(hChiudi); try{ rec.onend = null; rec.abort(); }catch(e){} $('cmAscolto').hidden = true; rej(m); });
-    hFine = setTimeout(chiudi, RISPOSTA_BASE + RISPOSTA_PER_COLORE * n + 800);
-    avvia();
-    $('cmAscolto').onclick = null;
+    function parti(){ if (partito) return; partito = true; clearTimeout(hAttesa); $('cmAscoltoT').textContent = 'Ti ascolto…'; hFine = setTimeout(chiudi, RISPOSTA_BASE + RISPOSTA_PER_COLORE * n + 800); avvia(); }
+    function tocco(e){ if (e.target.closest && e.target.closest('.cm-angolo')) return; parti(); }   // su iPhone il microfono parte solo da un tocco
+    function quadrati(){ chiudi('scelta-pulsanti'); }
+    id = registra(function(m){ pulisci(); rej(m); });
+    $('cmUsaPulsanti').addEventListener('click', quadrati);
+    if (IOS){ $('cmAscoltoT').textContent = 'Tocca lo schermo e dì i colori'; $('cmSchermo').addEventListener('click', tocco); hAttesa = setTimeout(chiudi, 20000); }
+    else parti();
   });
 }
 
@@ -890,10 +909,11 @@ async function turno(t){
     var scelta = (pref.mic && SR && !S.soloPulsanti) ? 'voce' : 'pulsanti';
     if (scelta === 'voce'){
       r = await rispostaVoce(n);
-      if (r.errore && /not-allowed|service-not-allowed|audio-capture|start|language/.test(r.errore) && r.risposte.length === 0){
-        S.soloPulsanti = true; S.ripiego = 'il riconoscimento vocale non è partito: sono passata ai pulsanti'; r = await rispostaPulsanti(n);
+      if (r.errore === 'scelta-pulsanti'){ r = await rispostaPulsanti(n); }
+      else if (erroreFatale(r.errore) && r.risposte.length === 0){
+        S.soloPulsanti = true; S.ripiego = 'il riconoscimento vocale non è partito (codice: ' + r.errore + '): sono passata ai quadrati colorati'; r = await rispostaPulsanti(n);
       } else if (r.risposte.length === 0){
-        S.muti++; if (S.muti >= 2){ S.soloPulsanti = true; S.ripiego = 'la voce non è stata sentita per due turni di fila: sono passata ai pulsanti'; }
+        S.muti++; if (S.muti >= 2){ S.soloPulsanti = true; S.ripiego = 'la voce non è stata sentita per due turni di fila' + (r.errore ? ' (codice: ' + r.errore + ')' : '') + ': sono passata ai quadrati colorati'; }
       } else S.muti = 0;
     } else r = await rispostaPulsanti(n);
   });
@@ -920,10 +940,12 @@ async function sessione(){
        totColori:0, totGiusti:0, totDetti:0, mancanti:0, muti:0, soloPulsanti:false, ripiego:'',
        finestra: finestraGet(pref.livello), livello: pref.livello, secondi: pref.secondi, nColori: n, inizio: new Date()};
   S.pesi = pesiDa(S.finestra, null);
+  var calore = (pref.mic && SR) ? calda() : null;   // parte dentro il tocco su «Avvia»
   etichettaAvvia(); setStato('Sessione in corso. Metti la mascherina.');
   $('cmResponso').hidden = true; responsoNuovo = false; barra(0, 0);
   schermoAcceso();
   try{
+    if (calore){ var ec = await calore; if (erroreFatale(ec)){ S.soloPulsanti = true; S.ripiego = 'il microfono non è partito (codice: ' + ec + '): uso i quadrati colorati'; } }
     neutro();
     await passo(async function(){ await campana(); });
     if (pref.intro && pref.voce) await passo(async function(){ await parla('intro'); await attendi(1500); });
