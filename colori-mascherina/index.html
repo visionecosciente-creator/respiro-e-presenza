@@ -443,7 +443,7 @@ body{ min-height:100dvh; }
 .cm-ascolto .cm-punti{ display:flex; gap:10px; justify-content:center; margin-top:16px; }
 .cm-ascolto .cm-punti i{ width:12px; height:12px; border-radius:50%; border:1.5px solid rgba(255,255,255,.55); }
 .cm-ascolto .cm-punti i.dato{ background:rgba(255,255,255,.75); }
-.cm-quadranti{ position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; }
+.cm-quadranti{ touch-action:none; position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; }
 .cm-quadranti[hidden]{ display:none; }
 .cm-quadranti button{ border:0; border-radius:0; margin:0; padding:0; font-size:0; color:transparent; -webkit-tap-highlight-color:transparent; }
 .cm-quadranti .cm-punti{ position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); display:flex; gap:10px; justify-content:center; pointer-events:none; }
@@ -534,7 +534,7 @@ body{ min-height:100dvh; }
           <li><svg class="nb-sw-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h4l5 4v-13l-5 4z"></path><path d="M16 9.5a3.6 3.6 0 0 1 0 5"></path><path d="M18.6 7a7.4 7.4 0 0 1 0 10"></path><line class="nb-sw-x" x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke-width="2.6"></line></svg> la voce che guida: le frasi tra un colore e l'altro e l'invito a rispondere; spenta, segui solo i colori</li>
           <li><svg class="nb-sw-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path><line class="nb-sw-x" x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke-width="2.6"></line></svg> la campana, solo all'inizio e alla fine della sessione</li>
           <li><svg class="nb-sw-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"></rect><circle cx="12" cy="10.5" r="2.2"></circle><path d="M11 18h2"></path><line class="nb-sw-x" x1="3.5" y1="3.5" x2="20.5" y2="20.5" stroke-width="2.6"></line></svg> tiene lo schermo acceso per tutta la sessione</li>
-          <li><svg class="nb-sw-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"></path><line x1="12" y1="18" x2="12" y2="21"></line></svg> risposta a voce: il riconoscimento vocale è del browser e può usare i server di Apple o di Google. Spento, rispondi con i quattro pulsanti colorati e non esce niente dal telefono.</li>
+          <li><svg class="nb-sw-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"></path><line x1="12" y1="18" x2="12" y2="21"></line></svg> risposta a voce: il riconoscimento vocale è del browser, può usare i server di Apple o di Google e su alcuni telefoni non funziona. Spento, rispondi con i gesti e non esce niente dal telefono.</li>
           <li><b>Barrato</b> o <b>OFF</b> = spento</li></ul></details>
 
         <dl id="nbDl"><dt>Durata</dt><dd id="cmDurata">circa 5 minuti</dd><dt>Materiale</dt><dd>mascherina</dd></dl>
@@ -553,7 +553,7 @@ body{ min-height:100dvh; }
             <li>Tocca Avvia. Dopo la campana e la voce di introduzione, lo schermo mostra un colore alla volta. I colori sono sempre questi quattro: giallo, rosso, verde e blu.</li>
             <li>Per ogni colore lascia arrivare la sensazione, senza forzare. Tra un colore e l'altro la voce dice una frase neutra, che non c'entra con i colori.</li>
             <li>Alla fine di ogni turno la voce ti invita a dire i colori, nell'ordine in cui sono arrivati. Dì il primo che ti viene.</li>
-            <li>Se la voce non ti sente, o se hai scelto i pulsanti, tocca i quattro grandi quadrati colorati: giallo in alto a sinistra, rosso in alto a destra, verde in basso a sinistra, blu in basso a destra.</li>
+            <li>Rispondi con il dito, senza guardare: scorri sullo schermo in alto per il giallo, a destra per il rosso, in basso per il verde, a sinistra per il blu. In alternativa tocca uno dei quattro angoli: alto a sinistra giallo, alto a destra rosso, basso a sinistra verde, basso a destra blu. Un piccolo suono, sempre uguale, dice solo che il gesto è arrivato.</li>
             <li>Durante la sessione nessuno ti dice se hai indovinato. Il responso arriva alla fine, dopo la campana.</li>
           </ol>
           <div class="nb-osservi-box"><h3 class="nb-sez">Cosa osservi</h3>
@@ -580,7 +580,7 @@ body{ min-height:100dvh; }
 <!-- schermo intero dei colori e delle risposte -->
 <div class="cm-schermo" id="cmSchermo" hidden>
   <img class="cm-immagine" id="cmImmagine" src="immagini/colori-mascherina.jpg" alt="" hidden>
-  <div class="cm-angolo"><button type="button" id="cmUsaPulsanti" hidden>Quadrati</button><button type="button" id="cmPausa">Pausa</button><button type="button" id="cmStop">Interrompi</button></div>
+  <div class="cm-angolo"><button type="button" id="cmUsaPulsanti" hidden>Gesti</button><button type="button" id="cmPausa">Pausa</button><button type="button" id="cmStop">Interrompi</button></div>
   <div class="cm-ascolto" id="cmAscolto" hidden><div id="cmAscoltoT">Ti ascolto…</div><div class="cm-punti" id="cmPuntiA"></div></div>
   <div class="cm-quadranti" id="cmQuadranti" hidden>
     <button type="button" data-c="giallo" aria-label="giallo"></button>
@@ -664,7 +664,7 @@ function aggiornaScheda(){
   document.querySelectorAll('.nb-sw').forEach(function(b){ var k=b.getAttribute('data-sw'); b.setAttribute('aria-label', etichette[k] + ': ' + (pref[k] ? 'sì' : 'no')); });
   var nm = $('cmNotaMic');
   nm.hidden = !pref.mic;
-  if (pref.mic) nm.textContent = 'Risposta a voce accesa: il riconoscimento vocale lo fa il browser e può usare i server di Apple o di Google. Per tenere tutto sul telefono, spegni questo pulsante e usa i quattro quadrati colorati.';
+  if (pref.mic) nm.textContent = 'Risposta a voce accesa: il riconoscimento vocale lo fa il browser e può usare i server di Apple o di Google. Per tenere tutto sul telefono, spegni questo pulsante e rispondi con i gesti del dito.';
   mostraResponsoSalvato();
 }
 function disegnaBarra(){
@@ -809,18 +809,31 @@ function leggiColori(testo){
   }
   return out;
 }
+function tic(){   // piccolo suono uguale per ogni risposta (dice solo «ricevuto», mai giusto o sbagliato)
+  try{ if (!ctxAudio) return; var t0 = ctxAudio.currentTime, o = ctxAudio.createOscillator(), g = ctxAudio.createGain(); o.type = 'sine'; o.frequency.value = 660;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.07, t0 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07); o.connect(g); g.connect(ctxAudio.destination); o.start(t0); o.stop(t0 + 0.09); }catch(e){}
+}
+// Risposta senza microfono e senza guardare: scorri con il dito (su = giallo, destra = rosso, giù = verde, sinistra = blu)
+// oppure tocca uno dei quattro angoli (alto sinistra giallo, alto destra rosso, basso sinistra verde, basso destra blu).
 function rispostaPulsanti(n, ms){
   return new Promise(function(res, rej){
-    var dati = [], id, h, q = $('cmQuadranti');
+    var dati = [], id, h, q = $('cmQuadranti'), x0 = 0, y0 = 0, giu = false;
     var punti = ''; for (var i=0;i<n;i++) punti += '<i></i>'; $('cmPuntiQ').innerHTML = punti;
-    function fine(){ clearTimeout(h); q.hidden = true; q.removeEventListener('click', tocca); togli(id); res({risposte:dati.slice(), via:'pulsanti'}); }
-    function tocca(e){
-      var b = e.target.closest && e.target.closest('button[data-c]'); if (!b) return;
-      dati.push(b.getAttribute('data-c')); var ps = $('cmPuntiQ').children; for (var i=0;i<ps.length;i++) ps[i].className = i < dati.length ? 'dato' : '';
+    function fine(){ clearTimeout(h); q.hidden = true; scollega(); togli(id); res({risposte:dati.slice(), via:'gesti'}); }
+    function scollega(){ q.removeEventListener('pointerdown', premi); q.removeEventListener('pointerup', alza); q.removeEventListener('pointercancel', annullaG); }
+    function premi(e){ x0 = e.clientX; y0 = e.clientY; giu = true; try{ q.setPointerCapture(e.pointerId); }catch(x){} }
+    function annullaG(){ giu = false; }
+    function alza(e){
+      if (!giu) return; giu = false;
+      var dx = e.clientX - x0, dy = e.clientY - y0, c;
+      if (Math.sqrt(dx*dx + dy*dy) < 28){ var r = q.getBoundingClientRect(); c = [['giallo','rosso'],['verde','blu']][e.clientY < r.top + r.height/2 ? 0 : 1][e.clientX < r.left + r.width/2 ? 0 : 1]; }
+      else if (Math.abs(dx) > Math.abs(dy)) c = dx > 0 ? 'rosso' : 'blu'; else c = dy < 0 ? 'giallo' : 'verde';
+      dati.push(c); tic();
+      var ps = $('cmPuntiQ').children; for (var i=0;i<ps.length;i++) ps[i].className = i < dati.length ? 'dato' : '';
       if (dati.length >= n) setTimeout(fine, 350);
     }
-    id = registra(function(m){ clearTimeout(h); q.hidden = true; q.removeEventListener('click', tocca); rej(m); });
-    q.hidden = false; q.addEventListener('click', tocca); h = setTimeout(fine, ms || PULSANTI_MAX);
+    id = registra(function(m){ clearTimeout(h); q.hidden = true; scollega(); rej(m); });
+    q.hidden = false; q.addEventListener('pointerdown', premi); q.addEventListener('pointerup', alza); q.addEventListener('pointercancel', annullaG); h = setTimeout(fine, ms || PULSANTI_MAX);
   });
 }
 function erroreFatale(e){ return /not-allowed|service-not-allowed|audio-capture|language-not-supported|start/.test(e || ''); }
@@ -918,9 +931,9 @@ async function turno(t){
       r = await rispostaVoce(n);
       if (r.errore === 'scelta-pulsanti'){ r = await rispostaPulsanti(n); }
       else if (erroreFatale(r.errore) && r.risposte.length === 0){
-        S.soloPulsanti = true; S.ripiego = 'il riconoscimento vocale non è partito (codice: ' + r.errore + '): sono passata ai quadrati colorati'; r = await rispostaPulsanti(n);
+        S.soloPulsanti = true; S.ripiego = 'il riconoscimento vocale non è partito (codice: ' + r.errore + '): sono passata ai gesti'; r = await rispostaPulsanti(n);
       } else if (r.risposte.length === 0){
-        S.muti++; if (S.muti >= 2){ S.soloPulsanti = true; S.ripiego = 'la voce non è stata sentita per due turni di fila' + (r.errore ? ' (codice: ' + r.errore + ')' : '') + ': sono passata ai quadrati colorati'; }
+        S.muti++; if (S.muti >= 2){ S.soloPulsanti = true; S.ripiego = 'la voce non è stata sentita per due turni di fila' + (r.errore ? ' (codice: ' + r.errore + ')' : '') + ': sono passata ai gesti'; }
       } else S.muti = 0;
     } else r = await rispostaPulsanti(n);
   });
@@ -952,7 +965,7 @@ async function sessione(){
   $('cmResponso').hidden = true; responsoNuovo = false; barra(0, 0);
   schermoAcceso();
   try{
-    if (calore){ var ec = await calore; if (erroreFatale(ec)){ S.soloPulsanti = true; S.ripiego = 'il microfono non è partito (codice: ' + ec + '): uso i quadrati colorati'; } }
+    if (calore){ var ec = await calore; if (erroreFatale(ec)){ S.soloPulsanti = true; S.ripiego = 'il microfono non è partito (codice: ' + ec + '): uso i gesti'; } }
     neutro();
     await passo(async function(){ await campana(); });
     if (pref.intro && pref.voce) await passo(async function(){ await parla('intro'); await attendi(1500); });
@@ -1059,8 +1072,8 @@ $('cmPausa').addEventListener('click', mettiInPausa);
 document.querySelectorAll('.nb-sw').forEach(function(b){
   b.addEventListener('click', function(){
     var k = b.getAttribute('data-sw');
-    if (k === 'mic' && !pref.mic && window.top !== window.self){ setStato('Dentro un artefatto o una cornice il microfono è bloccato: apri la pagina dal suo indirizzo diretto per usare la voce. Intanto puoi rispondere con i quadrati.'); }
-    if (k === 'mic' && !SR){ setStato('Questo browser non ha il riconoscimento vocale: rispondi con i quattro quadrati colorati.'); return; }
+    if (k === 'mic' && !pref.mic && window.top !== window.self){ setStato('Dentro un artefatto o una cornice il microfono è bloccato: apri la pagina dal suo indirizzo diretto per usare la voce. Intanto puoi rispondere con i gesti del dito.'); }
+    if (k === 'mic' && !SR){ setStato('Questo browser non ha il riconoscimento vocale: rispondi con i gesti del dito.'); return; }
     pref[k] = !pref[k]; salvaPref(); aggiornaScheda();
   });
 });
@@ -1093,7 +1106,7 @@ var DESCR = {
   voce:    ['Voce guida', 'accesa', 'spenta', 'le frasi tra un colore e l\'altro e l\'invito a rispondere'],
   campana: ['Campana', 'accesa', 'spenta', 'suona solo all\'inizio e alla fine della sessione'],
   schermo: ['Schermo sempre acceso', 'sì', 'no', 'il telefono non si spegne durante la sessione'],
-  mic:     ['Risposta a voce', 'accesa', 'spenta', 'dici i colori a voce; spenta, tocchi i quattro quadrati colorati']
+  mic:     ['Risposta a voce', 'accesa', 'spenta', 'dici i colori a voce; spenta, rispondi con i gesti del dito']
 };
 var bolla = null, bollaPer = null, bollaTempo = 0;
 function testoSw(b, lungo){ var k = b.getAttribute('data-sw'), d = DESCR[k]; if (!d) return ''; return d[0] + ': ' + (pref[k] ? d[1] : d[2]) + (lungo ? ' · ' + d[3] : ''); }
