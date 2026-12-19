@@ -443,6 +443,13 @@ body{ min-height:100dvh; }
 .cm-ascolto .cm-punti{ display:flex; gap:10px; justify-content:center; margin-top:16px; }
 .cm-ascolto .cm-punti i{ width:12px; height:12px; border-radius:50%; border:1.5px solid rgba(255,255,255,.55); }
 .cm-ascolto .cm-punti i.dato{ background:rgba(255,255,255,.75); }
+.cm-angoli{ position:absolute; inset:0; pointer-events:none; z-index:1; }
+.cm-angoli[hidden]{ display:none; }
+.cm-angoli b{ position:absolute; width:46px; height:46px; border-radius:50%; border:3px solid rgba(255,255,255,.92); box-shadow:0 2px 8px rgba(0,0,0,.3); }
+.cm-angoli .g{ left:7%; top:max(78px, calc(env(safe-area-inset-top) + 64px)); background:#FFE600; }
+.cm-angoli .r{ right:7%; top:max(78px, calc(env(safe-area-inset-top) + 64px)); background:#E60012; }
+.cm-angoli .v{ left:7%; bottom:max(44px, calc(env(safe-area-inset-bottom) + 32px)); background:#00A94F; }
+.cm-angoli .b{ right:7%; bottom:max(44px, calc(env(safe-area-inset-bottom) + 32px)); background:#0057E7; }
 .cm-quadranti{ touch-action:none; position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; }
 .cm-quadranti[hidden]{ display:none; }
 .cm-quadranti button{ border:0; border-radius:0; margin:0; padding:0; font-size:0; color:transparent; -webkit-tap-highlight-color:transparent; }
@@ -548,11 +555,11 @@ body{ min-height:100dvh; }
             </label>
           </div>
           <ol class="nb-passi">
-            <li>Scegli il livello: Seme (2 colori per turno), Fiore (3) o Frutto (4). Poi scegli quanto resta ogni colore.</li>
+            <li>Scegli il livello: Seme (1 colore per turno), Fiore (2 di fila) o Frutto (3 di fila). Poi scegli quanto resta ogni colore.</li>
             <li>Metti la mascherina, in modo che copra bene gli occhi, e tieni il telefono davanti al viso con lo schermo verso di te.</li>
             <li>Tocca Avvia. Dopo la campana e la voce di introduzione, lo schermo mostra un colore alla volta. I colori sono sempre questi quattro: giallo, rosso, verde e blu.</li>
             <li>Per ogni colore lascia arrivare la sensazione, senza forzare. Tra un colore e l'altro la voce dice una frase neutra, che non c'entra con i colori.</li>
-            <li>Alla fine di ogni turno la voce ti invita a dire i colori, nell'ordine in cui sono arrivati. Dì il primo che ti viene.</li>
+            <li>Dopo ogni colore (nei livelli con più colori, dopo l'ultimo del turno) la voce ti invita a indicarlo; se sono più d'uno, nell'ordine in cui sono arrivati. Scegli il primo che ti viene.</li>
             <li>Rispondi con il dito, senza guardare: tocca uno dei quattro angoli dello schermo. Alto a sinistra giallo, alto a destra rosso, basso a sinistra verde, basso a destra blu. A ogni tocco la voce ripete il colore che hai scelto, per esempio «Hai scelto giallo». Non dice se è giusto.</li>
             <li>Durante la sessione nessuno ti dice se hai indovinato. Il responso arriva alla fine, dopo la campana.</li>
           </ol>
@@ -561,7 +568,7 @@ body{ min-height:100dvh; }
             <p>Quanto ti fidi della prima risposta, e se ritorna sempre lo stesso colore quando sei incerta.</p>
           </div>
           <h3 class="nb-sez">Come funziona</h3>
-          <p>Con la mascherina non vedi lo schermo: ti arriva solo la luce che passa. A ogni turno lo schermo mostra pochi colori, uno dopo l'altro, e tu dici quelli che senti.</p>
+          <p>Con la mascherina non vedi lo schermo: ti arriva solo la luce che passa. A ogni turno lo schermo mostra un colore, o pochi colori uno dopo l'altro nei livelli più avanti, e tu indichi quelli che senti.</p>
           <p>È un esercizio di attenzione e di percezione. Alla fine l'app conta quanti colori hai detto giusti e li mette accanto a quanti ne indovinerebbe il caso, circa 1 su 4. I turni nuovi pescano un po' più spesso i colori che ti sono riusciti meno, senza fretta. Tutto resta su questo telefono.</p>
         </div>
         <p class="nb-avv">È un allenamento e un gioco di attenzione: non è una prova e non sostituisce un controllo medico o della vista.</p>
@@ -580,6 +587,7 @@ body{ min-height:100dvh; }
 <!-- schermo intero dei colori e delle risposte -->
 <div class="cm-schermo" id="cmSchermo" hidden>
   <img class="cm-immagine" id="cmImmagine" src="immagini/colori-mascherina.jpg" alt="" hidden>
+  <div class="cm-angoli" id="cmAngoli" hidden><b class="g"></b><b class="r"></b><b class="v"></b><b class="b"></b></div>
   <div class="cm-angolo"><button type="button" id="cmUsaPulsanti" hidden>Gesti</button><button type="button" id="cmPausa">Pausa</button><button type="button" id="cmStop">Interrompi</button></div>
   <div class="cm-ascolto" id="cmAscolto" hidden><div id="cmAscoltoT">Ti ascolto…</div><div class="cm-punti" id="cmPuntiA"></div></div>
   <div class="cm-quadranti" id="cmQuadranti" hidden>
@@ -597,7 +605,7 @@ body{ min-height:100dvh; }
 (function(){
 'use strict';
 /* ============ PARAMETRI (si cambiano qui) ============ */
-var LIVELLI = {Seme:2, Fiore:3, Frutto:4};          // colori per turno
+var LIVELLI = {Seme:1, Fiore:2, Frutto:3};          // colori per turno
 var TURNI = 8;                                       // turni per sessione
 var SEC_MIN = 4, SEC_MAX = 12, SEC_DEF = 6;          // tempo per ogni colore
 var QUOTA_PESATA = 0.40;                             // circa il 40% dei colori è pesato sugli errori, il resto è a caso
@@ -617,6 +625,7 @@ var TESTI = {   // le stesse parole dei file audio/<nome>.mp3 (voce del browser 
   'neutra-2': "Respira, manda luce e senti.",
   'neutra-3': "Lascia arrivare il colore.",
   'rispondi': "Ora indicami i colori, nell'ordine.",
+  'rispondi-1': "Ora indicami il colore.",
   'scelto-giallo': "Hai scelto giallo.",
   'scelto-rosso': "Hai scelto rosso.",
   'scelto-verde': "Hai scelto verde.",
@@ -657,7 +666,7 @@ function aggiornaScheda(){
   });
   var m = stimaMinuti();
   $('nbDurSu').textContent = 'circa ' + m + ' min · ' + TURNI + ' turni';
-  $('cmDurata').textContent = 'circa ' + m + ' minuti (' + LIVELLI[pref.livello] + ' colori per turno)';
+  $('cmDurata').textContent = 'circa ' + m + ' minuti (' + LIVELLI[pref.livello] + (LIVELLI[pref.livello] === 1 ? ' colore per turno)' : ' colori per turno)');
   $('cmSec').value = pref.secondi;
   $('cmSecV').textContent = pref.secondi + ' secondi';
   document.querySelectorAll('.nb-sw').forEach(function(b){
@@ -893,10 +902,10 @@ function rispostaVoce(n){
 
 /* ============ la sessione ============ */
 var S = null;   // {attiva, pausa, ...}
-function mostraSchermo(sfondo){ var s = $('cmSchermo'); s.hidden = false; s.style.background = sfondo; $('cmImmagine').hidden = true; $('cmAscolto').hidden = true; $('cmQuadranti').hidden = true; }
+function mostraSchermo(sfondo){ var s = $('cmSchermo'); s.hidden = false; s.style.background = sfondo; $('cmAngoli').hidden = true; $('cmImmagine').hidden = true; $('cmAscolto').hidden = true; $('cmQuadranti').hidden = true; }
 var immagineOk = true; $('cmImmagine').addEventListener('error', function(){ immagineOk = false; this.hidden = true; });
-function immagine(){ var s = $('cmSchermo'); s.hidden = false; s.style.background = '#EDE2CD'; $('cmImmagine').hidden = !immagineOk; $('cmAscolto').hidden = true; $('cmQuadranti').hidden = true; }
-function chiudiSchermo(){ $('cmSchermo').hidden = true; $('cmAscolto').hidden = true; $('cmQuadranti').hidden = true; }
+function immagine(){ var s = $('cmSchermo'); s.hidden = false; s.style.background = '#EDE2CD'; $('cmAngoli').hidden = false; $('cmImmagine').hidden = !immagineOk; $('cmAscolto').hidden = true; $('cmQuadranti').hidden = true; }
+function chiudiSchermo(){ $('cmSchermo').hidden = true; $('cmAngoli').hidden = true; $('cmAscolto').hidden = true; $('cmQuadranti').hidden = true; }
 function setStato(t){ $('cmStato').textContent = t || ''; }
 function etichettaAvvia(){ $('cmAvviaEt').textContent = !S || !S.attiva ? 'Avvia' : (S.pausa ? 'Riprendi' : 'Pausa'); $('cmAvvia').setAttribute('aria-pressed', String(!!(S && S.attiva && !S.pausa))); }
 function neutro(){ immagine(); }   // niente schermo nero: l'immagine della donna con la mascherina
@@ -934,7 +943,7 @@ async function turno(t){
   var n = LIVELLI[pref.livello], seq = estrai(n, S.pesi), passiTot = n + 2, fatti = 0;
   function avanza(){ fatti++; barra(t, Math.min(1, fatti / passiTot)); }
   for (var i=0;i<n;i++){
-    await mostraColore(seq[i], i < n-1 ? 'neutra' : 'rispondi'); avanza();
+    await mostraColore(seq[i], i < n-1 ? 'neutra' : (n === 1 ? 'rispondi-1' : 'rispondi')); avanza();
   }
   var r;
   await passo(async function(){
