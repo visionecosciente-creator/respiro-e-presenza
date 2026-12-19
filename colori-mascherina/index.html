@@ -456,6 +456,13 @@ body{ min-height:100dvh; }
 .cm-zoom img{ max-width:100%; max-height:100%; border-radius:18px; background:var(--sabbia); }
 .cm-zoom button{ position:absolute; top:max(14px, env(safe-area-inset-top)); right:14px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--ink); font-size:1.5rem; line-height:1; color:var(--text); }
 .panel[hidden]{ display:none; }
+/* scritta sui pulsanti tondi: stessa dell'ape (tocco breve = stato nuovo; tenuto premuto = a cosa serve) */
+.nb-sw{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; touch-action:manipulation; }
+.nb-sw-bolla{ position:fixed; z-index:40000; left:0; top:0; max-width:min(78vw, 300px); padding:6px 12px; border-radius:12px; pointer-events:none;
+  background:var(--bruno, #70513A); color:#fff; font:600 .8rem/1.3 var(--font-body, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  box-shadow:0 4px 14px rgba(22,21,15,.28); opacity:0; transform:translateY(2px); transition:opacity .15s ease, transform .15s ease; }
+.nb-sw-bolla.nb-vede{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){ .nb-sw-bolla{ transition:none; } }
 @media (min-width:760px){ .panel .nb-carta:has(> .nb-media-vista) :is(.nb-passi,.nb-osservi-box,.cm-responso,.nb-domanda,.nb-avv,.nb-banda-es){ display:flow-root; } }
 </style>
 </head>
@@ -1079,6 +1086,55 @@ $('cmEsp').addEventListener('click', function(){
 $('cmZoomChiudi').addEventListener('click', function(){ $('cmZoom').hidden = true; });
 $('cmZoom').addEventListener('click', function(e){ if (e.target === this) this.hidden = true; });
 window.addEventListener('keydown', function(e){ if (e.key === 'Escape') $('cmZoom').hidden = true; });
+
+/* ============ scritta sui pulsanti tondi (come nell'ape) ============ */
+var DESCR = {
+  intro:   ['Spiegazione iniziale', 'sì', 'no', 'la voce che spiega, prima di cominciare'],
+  voce:    ['Voce guida', 'accesa', 'spenta', 'le frasi tra un colore e l\'altro e l\'invito a rispondere'],
+  campana: ['Campana', 'accesa', 'spenta', 'suona solo all\'inizio e alla fine della sessione'],
+  schermo: ['Schermo sempre acceso', 'sì', 'no', 'il telefono non si spegne durante la sessione'],
+  mic:     ['Risposta a voce', 'accesa', 'spenta', 'dici i colori a voce; spenta, tocchi i quattro quadrati colorati']
+};
+var bolla = null, bollaPer = null, bollaTempo = 0;
+function testoSw(b, lungo){ var k = b.getAttribute('data-sw'), d = DESCR[k]; if (!d) return ''; return d[0] + ': ' + (pref[k] ? d[1] : d[2]) + (lungo ? ' · ' + d[3] : ''); }
+function mostraBolla(b, durata, lungo){
+  var t = testoSw(b, lungo); if (!t) return;
+  if (!bolla){ bolla = document.createElement('div'); bolla.className = 'nb-sw-bolla'; bolla.setAttribute('aria-hidden', 'true'); document.body.appendChild(bolla); }
+  bolla.textContent = t; bollaPer = b; clearTimeout(bollaTempo); bollaTempo = 0;
+  var r = b.getBoundingClientRect(), colonna = false; try{ colonna = getComputedStyle(b.parentElement).flexDirection.indexOf('column') === 0; }catch(e){}
+  bolla.style.left = '0px'; bolla.style.top = '0px'; bolla.classList.add('nb-vede');
+  var w = bolla.offsetWidth, h = bolla.offsetHeight, W = window.innerWidth, H = window.innerHeight, x, y;
+  if (colonna){ x = r.right + 10; y = r.top + r.height/2 - h/2; if (x + w > W - 6) x = r.left - 10 - w; }
+  else { x = r.left + r.width/2 - w/2; y = r.top - h - 8; if (y < 6) y = r.bottom + 8; }
+  bolla.style.left = Math.round(Math.max(6, Math.min(x, W - w - 6))) + 'px'; bolla.style.top = Math.round(Math.max(6, Math.min(y, H - h - 6))) + 'px';
+  if (durata) bollaTempo = setTimeout(nascondiBolla, durata);
+}
+function nascondiBolla(){ clearTimeout(bollaTempo); bollaTempo = 0; bollaPer = null; if (bolla) bolla.classList.remove('nb-vede'); }
+var tipoPuntatore = 'mouse', premuto = null, pressioneLunga = false, hLungo = 0;
+document.addEventListener('pointerdown', function(e){
+  tipoPuntatore = e.pointerType || 'mouse';
+  var b = e.target.closest && e.target.closest('.nb-sw'); if (!b) return;
+  pressioneLunga = false; clearTimeout(hLungo);
+  if (tipoPuntatore === 'touch' || tipoPuntatore === 'pen'){
+    premuto = b;
+    hLungo = setTimeout(function(){ pressioneLunga = true; mostraBolla(b, 0, true); }, 550);   // tenuto premuto: a cosa serve, senza accendere o spegnere
+  }
+}, true);
+['pointerup','pointercancel'].forEach(function(n){ document.addEventListener(n, function(){
+  clearTimeout(hLungo); if (premuto && pressioneLunga){ var b = premuto; bollaTempo = setTimeout(function(){ if (bollaPer === b) nascondiBolla(); }, 2200); } premuto = null;
+}, true); });
+document.addEventListener('contextmenu', function(e){ if (e.target.closest && e.target.closest('.nb-sw')) e.preventDefault(); }, true);
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('.nb-sw'); if (!b) return;
+  if (pressioneLunga){ pressioneLunga = false; e.preventDefault(); e.stopPropagation(); return; }   // la pressione lunga non cambia niente
+  var tocco = tipoPuntatore === 'touch' || tipoPuntatore === 'pen';
+  setTimeout(function(){ if (tocco) mostraBolla(b, 1500, false); else if (bollaPer === b) mostraBolla(b, 0, false); }, 0);
+}, true);
+document.addEventListener('pointerover', function(e){ if (e.pointerType !== 'mouse') return; var b = e.target.closest && e.target.closest('.nb-sw'); if (b && b !== bollaPer) mostraBolla(b, 0, true); }, true);
+document.addEventListener('pointerout', function(e){ if (e.pointerType !== 'mouse' || !bollaPer) return; var b = e.target.closest && e.target.closest('.nb-sw'); if (b === bollaPer && !(e.relatedTarget && b.contains(e.relatedTarget))) nascondiBolla(); }, true);
+document.addEventListener('focusin', function(e){ var b = e.target.closest && e.target.closest('.nb-sw'); if (b){ var fv = true; try{ fv = b.matches(':focus-visible'); }catch(x){} if (fv) mostraBolla(b, 0, true); } });
+document.addEventListener('focusout', function(e){ if (bollaPer && e.target === bollaPer) nascondiBolla(); });
+window.addEventListener('scroll', function(){ if (bollaPer && !bollaTempo) nascondiBolla(); }, true);
 
 disegnaBarra(); cercaAudio(); aggiornaScheda(); barra(0, 0);
 window.__cm = {parametri:function(){ return {LIVELLI:LIVELLI, TURNI:TURNI}; }, stato:function(){ return S; }, estrai:estrai, pesiDa:pesiDa, leggiColori:leggiColori};
